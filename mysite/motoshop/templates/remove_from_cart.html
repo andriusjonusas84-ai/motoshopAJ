@@ -1,5 +1,6 @@
 <div class="remove-btn">
-    <form method="post" action="{% url 'remove_from_cart' product.pk %}">
+    <form method="post" action="{% url 'remove_from_cart' product.pk %}" data-confirm="Ar tikrai norite pašalinti šią prekę iš krepšelio?"
+    data-confirm-title="{{ product.title }}">
         {% csrf_token %}
         <button type="submit" class="btn btn-link p-0" title="Pašalinti">
             <i class="bi bi-trash3 fs-4 text-dark"></i>

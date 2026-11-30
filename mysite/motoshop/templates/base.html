@@ -104,7 +104,8 @@
         </div>
     </div>
 </footer>
-    <script>
+{% include 'confirm_modal.html' %}
+<script>
     document.querySelectorAll('[data-bs-toggle="popover"]').forEach(el => new bootstrap.Popover(el));
     document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(el => new bootstrap.Tooltip(el));
     const miniCart = document.getElementById('mini-cart');
@@ -122,9 +123,9 @@
             const data = await response.json();
             miniCart.innerHTML = data.html;
             document.getElementById('cart-count').textContent = data.count;
-    });
-}
+        });
+    }
 
-    </script>
+</script>
 </body>
 </html>

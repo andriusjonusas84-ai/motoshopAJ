@@ -25,7 +25,9 @@
                     <td class=""> {{ line.product.final_price|price }} &#8364; </td>
                     <td>
                         <div class="hstack gap-2">
-                            <form method="post" action="{% url 'decrease_cart' line.product.pk %}">
+                            <form method="post" action="{% url 'decrease_cart' line.product.pk %}"
+                                  {% if line.quantity == 1 %} data-confirm="Ar tikrai norite pašalinti šią prekę iš krepšelio?"
+                                  data-confirm-title="{{ line.product.title }}" {% endif %}>
                                 {% csrf_token %}
                                 <button type="submit" class="btn btn-outline-secondary btn-sm">−</button>
                             </form>

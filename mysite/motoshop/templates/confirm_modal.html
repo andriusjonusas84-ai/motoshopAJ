@@ -1,0 +1,44 @@
+<div class="modal fade" id="confirmModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Patvirtinimas</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Uždaryti"></button>
+            </div>
+            <div class="modal-body">
+                <p id="confirmModalText" class="mb-1"></p>
+                <p id="confirmModalTitle" class="fw-bold mb-0"></p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Atšaukti</button>
+                <button type="button" class="btn btn-danger" id="confirmModalYes">Pašalinti</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const confirmModal = new bootstrap.Modal(document.getElementById('confirmModal'));
+    let formToSubmit = null;
+
+    document.addEventListener('submit', (event) => {
+        const form = event.target;
+        if (!form.dataset.confirm) return;
+        if (form.dataset.confirmed) {
+            delete form.dataset.confirmed;
+            return;
+        }
+        event.preventDefault();
+        event.stopPropagation();
+        formToSubmit = form;
+        document.getElementById('confirmModalText').textContent = form.dataset.confirm;
+        document.getElementById('confirmModalTitle').textContent = form.dataset.confirmTitle || '';
+        confirmModal.show();
+    }, true);
+
+    document.getElementById('confirmModalYes').addEventListener('click', () => {
+        confirmModal.hide();
+        formToSubmit.dataset.confirmed = '1';
+        formToSubmit.requestSubmit();
+    });
+</script>
