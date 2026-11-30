@@ -125,6 +125,26 @@ class Order(models.Model):
                               choices=order_status,
                               default='1')
     due_date = models.DateField(verbose_name='Užsakymo užbaigimo data')
+    delivery_method = (
+        ('1', 'Atsiėmimas parduotuvėje'),
+        ('2', 'Pristatymas į namus'),
+        ('3', 'Atsiėmimas paštomate'),
+    )
+    delivery = models.CharField(verbose_name='Pristatymo būdas',
+                              max_length=1,
+                              choices=delivery_method,
+                              default='1')
+    payment_method = (
+        ('1', 'Elektroninė bankininkystė'),
+        ('2', 'Apple/Google pay'),
+        ('3', 'Grynieji arba banko kortelė'),
+        ('4', 'Bankinis pavedimas'),
+        ('5', 'Išsimokėtinai'),
+    )
+    payment = models.CharField(verbose_name='Apmokėjimo būdas',
+                                max_length=1,
+                                choices=payment_method,
+                                default='1')
 
     class Meta:
         ordering = ['-pk']
@@ -139,7 +159,7 @@ class Order(models.Model):
     def product_quantity(self):
         return sum(line.quantity for line in self.ol.all())
 
-    order_sum.short_description = 'Prekių kiekis'
+    product_quantity.short_description = 'Prekių kiekis'
 
     def __str__(self):
         return f'{self.pk}'

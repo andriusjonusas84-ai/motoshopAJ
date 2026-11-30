@@ -32,8 +32,9 @@ class OrderLineInline(admin.TabularInline):
 class OrderAdmin(admin.ModelAdmin):
     model = Order
     inlines = [OrderLineInline]
-    list_display = ['pk','order_date','client','status','due_date']
+    list_display = ['pk','order_date','client','status','due_date','delivery','payment']
     readonly_fields = ['order_sum']
+    list_filter = ['status', 'delivery', 'payment']
 
 class ProductCategoryAdmin(admin.ModelAdmin):
     list_display = ['pk','title']
