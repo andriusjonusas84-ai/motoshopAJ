@@ -31,6 +31,9 @@ def repair(request):
     }
     return render(request,'repair.html',context=context)
 
+def info(request):
+    return render(request,'info.html')
+
 class ProductDetailView(FormMixin,generic.DetailView):
     model = Product
     template_name = 'product.html'

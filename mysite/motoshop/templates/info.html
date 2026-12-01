@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}AJ motociklai: info{% endblock %}
+
+{% block content %}
+<div class="container w-75 mt-3">
+    <div class="accordion" id="pirkimo_info">
+      <div class="accordion-item">
+        <h2 class="accordion-header">
+          <button class="accordion-button fw-bold fs-5 text-dark" type="button" data-bs-toggle="collapse" data-bs-target="#pristatymas" aria-expanded="false" aria-controls="pristatymas">
+            Pristatymas
+          </button>
+        </h2>
+        <div id="pristatymas" class="accordion-collapse collapse" data-bs-parent="#pirkimo_info">
+          <div class="accordion-body">
+              {% include 'delivery.html' %}
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <h2 class="accordion-header">
+          <button class="accordion-button fw-bold fs-5 text-dark collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#atsiskaitymas" aria-expanded="false" aria-controls="atsiskaitymas">
+            Atsiskaitymas
+          </button>
+        </h2>
+        <div id="atsiskaitymas" class="accordion-collapse collapse" data-bs-parent="#pirkimo_info">
+          <div class="accordion-body">
+              {% include 'payment.html' %}
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <h2 class="accordion-header">
+          <button class="accordion-button fw-bold fs-5 text-dark collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#grazinimas" aria-expanded="false" aria-controls="grazinimas">
+            Grąžinimas ir garantinis taisymas
+          </button>
+        </h2>
+        <div id="grazinimas" class="accordion-collapse collapse" data-bs-parent="#pirkimo_info">
+          <div class="accordion-body">
+              {% include 'return.html' %}
+          </div>
+        </div>
+      </div>
+        <div class="accordion-item">
+        <h2 class="accordion-header">
+          <button class="accordion-button fw-bold fs-5 text-dark collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#kontaktai" aria-expanded="false" aria-controls="kontaktai">
+            Kontaktai
+          </button>
+        </h2>
+        <div id="kontaktai" class="accordion-collapse collapse" data-bs-parent="#pirkimo_info">
+          <div class="accordion-body">
+              {% include 'contacts.html' %}
+          </div>
+        </div>
+      </div>
+    </div>
+</div>
+<script>
+    function openSection() {
+        const sectionId = location.hash.substring(1) || 'pristatymas';
+        const section = document.getElementById(sectionId);
+        if (section && section.classList.contains('accordion-collapse')) {
+            bootstrap.Collapse.getOrCreateInstance(section).show();
+        }
+    }
+    openSection();
+    window.addEventListener('hashchange', openSection);
+</script>
+{% endblock %}
+
+
+
+
+

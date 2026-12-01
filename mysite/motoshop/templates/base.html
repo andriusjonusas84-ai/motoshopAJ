@@ -83,24 +83,18 @@
     {% block content %}{% endblock %}
 </main>
 <footer>
-    <div class="row mt-2">
-        <div class="col-5 text-center align-self-center">
-            <a href="#" class="fw-bold text-dark me-3">Pristatymas</a>
-            <a href="#" class="fw-bold text-dark me-3">Atsiskaitymas</a>
-            <a href="#" class="fw-bold text-dark me-3">Grąžinimas ir garantinis taisymas</a>
-            <a href="#" class="fw-bold text-dark">Kontaktai</a>
+    <div class="row align-items-center mx-0">
+        <div class="col-md-5 text-center">
+            <a href="{% url 'info' %}#pristatymas" class="fw-bold text-dark me-3">Pristatymas</a>
+            <a href="{% url 'info' %}#atsiskaitymas" class="fw-bold text-dark me-3">Atsiskaitymas</a>
+            <a href="{% url 'info' %}#grazinimas" class="fw-bold text-dark me-3">Grąžinimas ir garantinis taisymas</a>
+            <a href="{% url 'info' %}#kontaktai" class="fw-bold text-dark">Kontaktai</a>
         </div>
-        <div class="col align-self-center">
-            <p class="text-center">&copy AJ motociklai {% now "Y-m-d" %}
-            </p>
+        <div class="col-md-2 text-center">
+            <p class="mb-0">&copy; AJ motociklai {% now "Y-m-d" %}</p>
         </div>
-        <div class="col-5 text-center align-self-center">
-            <span class="fw-bold fs-5 text-dark me-3">Sekite mus:</span>
-            <a href="https://www.facebook.com" target="_blank" class="fw-bold fs-4 text-dark me-4"><i class="bi bi-facebook"></i></a>
-            <a href="https://www.instagram.com" target="_blank" class="fw-bold fs-4 text-dark me-4"><i class="bi bi-instagram"></i></a>
-            <a href="https://www.linkedin.com" target="_blank" class="fw-bold fs-4 text-dark me-4"><i class="bi bi-linkedin"></i></a>
-            <a href="https://www.tiktok.com" target="_blank" class="fw-bold fs-4 text-dark me-4"><i class="bi bi-tiktok"></i></a>
-            <a href="https://www.youtube.com" target="_blank" class="fw-bold fs-4 text-dark me-4"><i class="bi bi-youtube"></i></a>
+        <div class="col-md-5 d-flex justify-content-center">
+            {% include 'soc_networks.html' %}
         </div>
     </div>
 </footer>

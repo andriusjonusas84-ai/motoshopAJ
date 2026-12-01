@@ -1,0 +1,16 @@
+<div class="row">
+    <div class="col-md-6">
+        <p class="mb-1"><i class="bi bi-geo-alt me-2"></i> Pavyzdžio g. 1, Vilnius</p>
+        <p class="mb-0"><i class="bi bi-clock me-2"></i> I–V 9:00–18:00, VI 10:00–15:00</p>
+        <p class="fw-bold mt-2">Parduotuvė</p>
+        <p class="mb-1"><i class="bi bi-telephone me-2"></i><a href="tel:+37060000000" class="fw-bold text-success">+370 600 00000</a></p>
+        <p class="mb-1"><i class="bi bi-envelope me-2"></i><a href="mailto:info@ajmotociklai.lt" class="fw-bold text-success">info@ajmotociklai.lt</a></p>
+        <p class="fw-bold mt-2"><a class="text-dark" href="{% url 'repair' %}">Servisas</a></p>
+        <p class="mb-1"><i class="bi bi-telephone me-2"></i><a href="tel:+37061111111" class="fw-bold text-success">+370 611 11111</a></p>
+        <p class="mb-1"><i class="bi bi-envelope me-2"></i><a href="mailto:servisas@ajmotociklai.lt" class="fw-bold text-success">servisas@ajmotociklai.lt</a></p>
+    </div>
+    <div class="col-md-6">
+        <p class="fw-bold fs-5 text-dark">Sekite mus socialiniuose tinkluose:</p><hr>
+        {% include 'soc_networks.html' %}
+    </div>
+</div>

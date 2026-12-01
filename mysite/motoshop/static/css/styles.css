@@ -23,7 +23,7 @@ main {
 
 footer {
     background-color: var(--bs-success-bg-subtle);
-    height: 60px;
+    padding: 10px 0;
     margin-top: 20px;
 }
 
@@ -351,4 +351,11 @@ ul{
 /* Filtruose: tekstas prie varnelės paspaudžiamas */
 #product-filter-form label {
     cursor: pointer;
+}
+
+/* Akordeonas: atidarytos sekcijos antraštė kitos spalvos */
+.accordion {
+    --bs-accordion-active-bg: rgba(255, 193, 7, 0.5);
+    --bs-accordion-active-color: #000;
+    --bs-accordion-btn-focus-box-shadow: none;
 }
