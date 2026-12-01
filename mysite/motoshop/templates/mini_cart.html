@@ -20,7 +20,7 @@
             <h5>Viso suma:</h5>
             <span>{{ cart_sum|price }} &#8364;</span>
         </div>
-        <a class="btn btn-lg btn-success text-white no-underline fw-bold" href="">Pirkti</a>
+        <a class="btn btn-lg btn-success text-white no-underline fw-bold" href="{% url 'cart' %}">Pirkti</a>
     </div>
 {% else %}
     <h5 class="mt-2 ms-2">Prekių krepšelis</h5><hr class="mb-1">

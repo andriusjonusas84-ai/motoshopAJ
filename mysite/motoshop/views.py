@@ -13,7 +13,9 @@ from django.views.generic.edit import FormMixin
 from .models import CustomUser, Product, Order, OrderLine, ProductCategory, CartLine
 from .filters import ProductFilter
 from django_filters.views import FilterView
-from .forms import CustomUserCreationForm, ProductReviewForm
+from .forms import CustomUserCreationForm, ProductReviewForm, CheckoutForm
+from datetime import date, timedelta
+from django.db import transaction
 
 
 def index(request):
@@ -78,10 +80,13 @@ class MyOrdersListView(LoginRequiredMixin, generic.ListView):
     def get_queryset(self):
         return Order.objects.filter(client=self.request.user)
 
-class OrderDetailView(generic.DetailView):
+class OrderDetailView(LoginRequiredMixin, generic.DetailView):
     model = Order
     template_name = 'order.html'
     context_object_name = 'order'
+
+    def get_queryset(self):
+        return Order.objects.filter(client=self.request.user)
 
 class ProductListView(FilterView):
     model = Product
@@ -341,8 +346,6 @@ def remove_from_cart(request, pk):
     request.session['skip_refresh_check'] = True
     return redirect(request.META.get('HTTP_REFERER', 'cart'))
 
-
-
 @login_required
 @require_POST
 def decrease_cart(request, pk):
@@ -354,3 +357,31 @@ def decrease_cart(request, pk):
         else:
             line.delete()
     return redirect('cart')
+
+
+@login_required
+def checkout(request):
+    if not request.user.cart_lines.exists():
+        return redirect('cart')
+    if request.method == 'POST':
+        form = CheckoutForm(request.POST)
+        if form.is_valid():
+            lines = list(request.user.cart_lines.select_related('product'))
+            with transaction.atomic():
+                order = Order.objects.create(client=request.user,
+                                             due_date=date.today() + timedelta(days=7),
+                                             delivery=form.cleaned_data['delivery'],
+                                             payment=form.cleaned_data['payment'])
+                for line in lines:
+                    OrderLine.objects.create(order=order,
+                                             product=line.product,
+                                             product_category=line.product.product_category,
+                                             quantity=line.quantity)
+                request.user.cart_lines.all().delete()
+            return redirect('order', pk=order.pk)
+        for field in form.errors:
+            form.fields[field].widget.attrs['class'] += ' is-invalid'
+    else:
+        form = CheckoutForm()
+    cart = request.user.cart_lines.select_related('product')
+    return render(request, 'checkout.html', {'form': form, 'cart': cart})

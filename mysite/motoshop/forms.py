@@ -1,5 +1,5 @@
 from django.contrib.auth.forms import UserCreationForm
-from .models import  CustomUser,ProductReview
+from .models import CustomUser, ProductReview, Order
 from django import forms
 
 class CustomUserCreationForm(UserCreationForm):
@@ -12,5 +12,10 @@ class ProductReviewForm(forms.ModelForm):
         model = ProductReview
         fields = ['content']
 
-class ProductFilterForm(forms.Form):
-    title = forms.CharField()
+class CheckoutForm(forms.Form):
+    delivery = forms.ChoiceField(label='Pristatymo būdas',
+                                 choices=[('', '— Pasirinkite —')] + list(Order.delivery_method),
+                                 widget=forms.Select(attrs={'class': 'form-select'}))
+    payment = forms.ChoiceField(label='Apmokėjimo būdas',
+                                choices=[('', '— Pasirinkite —')] + list(Order.payment_method),
+                                widget=forms.Select(attrs={'class': 'form-select'}))

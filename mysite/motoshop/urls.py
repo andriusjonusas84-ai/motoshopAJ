@@ -20,4 +20,5 @@ urlpatterns = [
     path('cart', views.CartListView.as_view(), name='cart'),
     path('cart/remove/<int:pk>', views.remove_from_cart, name='remove_from_cart'),
     path('cart/decrease/<int:pk>', views.decrease_cart, name='decrease_cart'),
+    path('checkout/',views.checkout, name='checkout'),
 ]
