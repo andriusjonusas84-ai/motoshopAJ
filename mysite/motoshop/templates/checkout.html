@@ -4,7 +4,7 @@
 {% block title %}Naujas užsakymas{% endblock %}
 
 {% block content %}
-<div class="container mt-3">
+<div class="container mt-3" data-full-reload>
     <h2>Jūsų užsakymas</h2>
     <form method="post" class="row mb-3 mt-3" id="checkout-form" novalidate>
         {% csrf_token %}

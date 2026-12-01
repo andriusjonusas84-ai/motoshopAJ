@@ -113,6 +113,7 @@
         miniCart.addEventListener('submit', async (event) => {
             const form = event.target.closest('.remove-btn form');
             if (!form) return;
+            if (document.querySelector('[data-full-reload]')) return;
             event.preventDefault();
             const response = await fetch(form.action, {
                 method: 'POST',
