@@ -191,6 +191,12 @@ class OrderLine(models.Model):
                                 blank=False,
                                 related_name='ol')
 
+    price = models.DecimalField(verbose_name='Kaina',
+                                max_digits=8,
+                                decimal_places=2,
+                                null=True,
+                                blank=True)
+
     quantity = models.PositiveIntegerField(verbose_name='Kiekis')
 
     class Meta:
@@ -198,7 +204,14 @@ class OrderLine(models.Model):
         verbose_name_plural = 'Užsakymo eilutės'
 
     def order_line_sum(self):
-        return self.quantity * self.product.final_price
+        if self.quantity is None or self.price is None:
+            return 0
+        return self.quantity * self.price
+
+    def save(self, *args, **kwargs):
+        if self.price is None:
+            self.price = self.product.final_price
+        super().save(*args, **kwargs)
 
     order_line_sum.short_description = 'Prekės suma'
 

@@ -16,7 +16,7 @@ class ProductAdmin(admin.ModelAdmin):
     search_fields = ('manufacturer', 'stocked')
 
 class OrderLineAdmin(admin.ModelAdmin):
-    list_display = ('order__id', 'product_category','product__title','product__code', 'product__rrp','product__final_price','quantity','order_line_sum')
+    list_display = ('order__id', 'product_category','product__title','product__code', 'product__rrp','price','quantity','order_line_sum')
 
     fieldsets = [
         ('Pagrindinė informacija', {'fields': ['order','product_category','product','quantity'],
@@ -27,7 +27,7 @@ class OrderLineInline(admin.TabularInline):
     model = OrderLine
     readonly_fields = ['order_line_sum']
     extra = 0
-    fields = ['product_category','product','quantity','order_line_sum']
+    fields = ['product_category','product','quantity','order_line_sum','price']
 
 class OrderAdmin(admin.ModelAdmin):
     model = Order

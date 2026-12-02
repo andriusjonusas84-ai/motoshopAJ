@@ -379,7 +379,8 @@ def checkout(request):
                     OrderLine.objects.create(order=order,
                                              product=line.product,
                                              product_category=line.product.product_category,
-                                             quantity=line.quantity)
+                                             quantity=line.quantity,
+                                             price=line.product.final_price)
                 request.user.cart_lines.all().delete()
             return redirect('order', pk=order.pk)
         for field in form.errors:

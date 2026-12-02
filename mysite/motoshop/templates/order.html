@@ -33,7 +33,7 @@
             <tr>
                 <td><a href="{% url 'product' line.product.pk %}"><img class="" src="{{ line.product.cover.url  }}" alt="..." style="height:100px" ></a></td>
                 <td class="ps-0"><a href="{% url 'product' line.product.pk %}" class="fw-bold text-dark">{{ line.product.title }}</a></td>
-                <td class=""> {{ line.product.final_price|price }} &#8364; </td>
+                <td class=""> {{ line.price|price }} &#8364; </td>
                 <td> {{ line.quantity }} </td>
                 <td class="fw-bold"> {{ line.order_line_sum|price }} &#8364;</td>
             </tr>
