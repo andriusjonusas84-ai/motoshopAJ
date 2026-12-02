@@ -8,8 +8,10 @@
     <div class="row">
         <div class="col">
             <p class="text-start mt-2" >Užsakymo numeris: <span class="fw-bold">{{ order.pk }}</span></p>
-            <p class="text-start" >Pateikimo data: <span class="fw-bold">{{ order.order_date|date:"Y-m-d" }}</p>
-            <p class="text-start" >Užbaigimo data: <span class="fw-bold">{{ order.due_date|date:"Y-m-d" }}</p>
+            <p class="text-start">Pateikimo data: <span class="fw-bold">{{ order.order_date|date:"Y-m-d" }}</span></p>
+            <p class="text-start">Užbaigimo data: <span class="fw-bold">{{ order.due_date|date:"Y-m-d" }}</span></p>
+            <p class="text-start">Pristatymo būdas: <span class="fw-bold">{{ order.get_delivery_display }}</span></p>
+            <p class="text-start">Apmokėjimo būdas: <span class="fw-bold">{{ order.get_payment_display }}</span></p>
             <p class="text-start text-uppercase fw-bold {% if order.status == '6' %}text-success{% endif %}">{{ order.get_status_display }}</p>
         </div>
         <div class="col text-end">
