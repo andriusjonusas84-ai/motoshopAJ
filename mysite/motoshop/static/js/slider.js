@@ -44,9 +44,11 @@ window.addEventListener("load", function() {
     // Atkuriam tikslias reikšmes (ne suapvalintas pagal žingsnį)
     setPriceInputs(START_MIN, START_MAX);
 
-    // Paleidus rankenėlę – filtruoti iškart
+    // Paleidus rankenėlę – filtruoti iškart kompiiuteryje, mob - tik paspaudus "Filtruoti"
     slider.noUiSlider.on('change', function () {
-        document.getElementById('product-filter-form').requestSubmit();
+        if (window.matchMedia('(min-width: 768px)').matches) {
+            document.getElementById('product-filter-form').requestSubmit();
+        }
     });
 
     // Įvedus kainą ranka – paliekam tikslią reikšmę

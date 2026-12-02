@@ -1,11 +1,13 @@
-{% if paginator.count %}
-<div class="d-flex justify-content-end align-items-center gap-2 mb-2 " style="max-width: 79rem;">
-    <select name="sort" id="id_sort" form="product-filter-form" class="form-select form-select-sm w-auto fs-6 border-filter"
+<div class="d-flex align-items-center gap-2 mb-2" style="max-width: 79rem;">
+    {% if paginator.count %}
+    <button type="button" class="btn btn-sm btn-outline-success border-filter text-dark d-md-none" data-bs-toggle="offcanvas" data-bs-target="#filtersPanel">
+        <i class="bi bi-funnel"></i> Filtrai
+    </button>
+    <select name="sort" id="id_sort" form="product-filter-form" class="form-select form-select-sm w-auto fs-6 border-filter ms-auto"
             onchange="this.form.requestSubmit()">
         {% for value, label in filter.form.fields.sort.choices %}
-        <option value="{{ value }}" {% if request.GET.sort == value %}selected{% endif %} class="fs-6">{{ label }}
-        </option>
+        <option value="{{ value }}" {% if request.GET.sort == value %}selected{% endif %}>{{ label }}</option>
         {% endfor %}
     </select>
+    {% endif %}
 </div>
-{% endif %}

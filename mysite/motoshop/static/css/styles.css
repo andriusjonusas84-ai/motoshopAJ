@@ -247,10 +247,40 @@ ul{
     max-width: 79rem;
 }
 
+/* Logotipas: kompiuteryje didelis, telefone mažesnis */
+.logo-img {
+    height: 160px;
+}
+
+.cart-img {
+    height: 100px;
+}
+
+.welcome-img {
+    height: 120px;
+}
+
+.brand-logo {
+    height: 100px;
+    width: 100%;
+    object-fit: contain;
+}
+
+/* Formų puslapiai (profilis, prisijungimas, registracija): siauri kompiuteryje, per visą plotį telefone */
+.form-page {
+    max-width: 450px;
+}
+
 @media (max-width: 767.98px) {
-    .grid-container { grid-template-columns: 1fr; }   /* filtrai virš prekių */
+    .container.w-75 { width: 100% !important; }
+    .brand-logo { height: 70px; }
+    .cart-img { height: 50px; }
+    .table-responsive .table > :not(caption) > * > * { padding: .5rem .25rem; }
+    .logo-img { height: 80px; }
+    .grid-container { grid-template-columns: 1fr; padding: 0 12px; }
     .product-grid { grid-template-columns: repeat(2, 1fr); }
     .product-grid .my-extra-rounded-card { width: auto; height: auto; }
+    .active-filters { grid-template-columns: 1fr; }
 }
 
 /* Parduotuvės puslapiuose platesnis konteineris, kad tilptų 5 kortelės */
@@ -359,3 +389,4 @@ ul{
     --bs-accordion-active-color: #000;
     --bs-accordion-btn-focus-box-shadow: none;
 }
+

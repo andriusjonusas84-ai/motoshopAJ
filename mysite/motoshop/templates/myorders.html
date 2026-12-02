@@ -7,30 +7,30 @@
 <div class="container mt-3">
     <h2 class="text-start mb-3" >Mano užsakymai</h2>
     {% for order in orders %}
-    <div class ="row mb-4" style="background-color: rgb(233,240,235)">
-        <div class="col p-3 ">
-            <p>Užsakymo nr.</p>
-            <p class="fw-bold">{{ order.pk }}</p>
+    <div class="row mb-3" style="background-color: rgb(233,240,235)">
+        <div class="col-4 col-md px-2 py-2 p-md-3 order-1 order-md-0">
+            <p class="mb-0 small text-muted">Užsakymo nr.</p>
+            <p class="mb-0 fw-bold">{{ order.pk }}</p>
         </div>
-        <div class="col p-3 ">
-            <p>Pateikimo data</p>
-            <p class="fw-bold">{{ order.order_date|date:"Y-m-d" }}</p>
+        <div class="col-4 col-md px-2 py-2 p-md-3 order-2 order-md-0">
+            <p class="mb-0 small text-muted">Pateikimo data</p>
+            <p class="mb-0 fw-bold text-nowrap">{{ order.order_date|date:"Y-m-d" }}</p>
         </div>
-        <div class="col p-3">
-            <p>Statusas</p>
-            <p class="fw-bold">{{ order.get_status_display }}</p>
+        <div class="col-4 col-md px-2 py-2 p-md-3 order-4 order-md-0">
+            <p class="mb-0 small text-muted">Statusas</p>
+            <p class="mb-0 fw-bold">{{ order.get_status_display }}</p>
         </div>
-        <div class="col p-3">
-            <p>Suma</p>
-            <p class="fw-bold">{{ order.order_sum|price }} &#8364; </p>
+        <div class="col-4 col-md px-2 py-2 p-md-3 order-5 order-md-0">
+            <p class="mb-0 small text-muted">Suma</p>
+            <p class="mb-0 fw-bold text-nowrap">{{ order.order_sum|price }} &#8364; </p>
         </div>
-        <div class="col p-3 align-self-center text-center">
-            <a class="btn btn-success text-white no-underline" href="{% url 'order' order.pk %}">Peržiūrėti <i class="bi bi-arrow-right"></i></a>
+        <div class="col-4 col-md px-2 py-2 p-md-3 align-self-center text-end text-md-center order-3 order-md-0">
+            <a class="btn btn-sm btn-success text-white no-underline" href="{% url 'order' order.pk %}">Peržiūrėti</a>
         </div>
     </div>
     {% empty %}
-    <div class="alert aler-info" role="alert" style="background-color: rgb(233,240,235)">
-    <h4>Dar nesate pateikęs užsakymų, prašome nesikuklinti! Visą mūsų asortimentą rasite <a href="{% url 'products' %}" class="alert-link text-dark">čia</a></p>
+    <div class="alert alert-info" role="alert" style="background-color: rgb(233,240,235)">
+    <h4>Dar nesate pateikęs užsakymų, prašome nesikuklinti! Visą mūsų asortimentą rasite <a href="{% url 'products' %}" class="alert-link text-dark">čia</a></h4>
     </div>
     {% endfor %}
 </div>

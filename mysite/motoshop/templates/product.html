@@ -17,14 +17,14 @@
     <hr>
     <div class="row">
         <div class="col">
-            <p class="text-start mt-2"><img class="" src="{{ product.cover.url  }}" alt="..." style="height:500px"></p>
+            <p class="text-start mt-2"><img src="{{ product.cover.url  }}" alt="..." style="height:500px"></p>
         </div>
         <div class="col text-start">
             {% if product.new_product %}
                 <h5 class="card-text fw-bold text-danger text-uppercase"> Naujiena! </h5>
             {% endif %}
-            <h5 class="">Prekės kategorija:
-                <a class="" href="{% url 'products_category' product.product_category.pk %}">{{ product.product_category.title }}</a>
+            <h5>Prekės kategorija:
+                <a href="{% url 'products_category' product.product_category.pk %}">{{ product.product_category.title }}</a>
             </h5>
             <h5>Prekės kodas: {{ product.code }}</h5>
             <h5 >Ar turime sandelyje:
@@ -35,15 +35,15 @@
                 {% endif %}
             </h5>
             {% if product.stocked %}
-                <h5 class="">Sandėlio likutis: {{ product.stock_quantity }} vnt.</h5>
+                <h5>Sandėlio likutis: {{ product.stock_quantity }} vnt.</h5>
             {% else %}
-                <h5 class="">Tiekėjo likutis: {{ product.stock_quantity }} vnt.</h5>
+                <h5>Tiekėjo likutis: {{ product.stock_quantity }} vnt.</h5>
             {% endif %}
             {% if product.final_price < product.rrp %}
-                <h5 class="">Įprasta kaina: {{ product.rrp|price }} &#8364;</h5>
+                <h5>Įprasta kaina: {{ product.rrp|price }} &#8364;</h5>
                 <h5 class="fw-bold" style="color: var(--bs-orange);">Pardavimo kaina: {{ product.final_price|price }} &#8364;</h5>
             {% else %}
-                <h5 class="">Pardavimo kaina: <span class="fw-bold">{{ product.final_price|price }} &#8364;<span></span></h5>
+                <h5>Pardavimo kaina: <span class="fw-bold">{{ product.final_price|price }} &#8364;<span></span></h5>
             {% endif %}
             <br><br><br><br><br><br><br><br><br>
             <div class="d-flex justify-content-center align-items-center gap-4 product-actions">

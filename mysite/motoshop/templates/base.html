@@ -20,20 +20,20 @@
 <body>
 <main>
     <div class="container-fluid">
-        <div class="row my-1">
-            <div class="col align-self-center ps-4">
-                <h5 class="">Prekių paieška</h5>
+        <div class="row my-1 mx-0">
+            <div class="col-12 col-md align-self-center px-3 ps-md-4 order-3 order-md-0">
+                <h5>Prekių paieška</h5>
                 <form class="d-flex mt-2 mb-2" method="get" action="{% url 'products' %}">
-                    <input class="form-control me-2 w-75" name="q" value="{{ request.GET.q }}" type="search" placeholder="Iveskite ieškomą prekę, kategoriją arba gamintoją">
+                    <input class="form-control me-2" name="q" value="{{ request.GET.q }}" type="search" placeholder="Iveskite ieškomą prekę, kategoriją arba gamintoją">
                     <button class="btn btn-success rounded-circle" type="submit"><i class="bi bi-search"></i></button>
                 </form>
             </div>
-            <div class="col align-self-center text-center ">
-                <a href="{% url 'index' %}"><img class="rounded-circle" src="{% static 'images/ajmotoshop.png' %}" alt="..." style="height:160px"></a>
+            <div class="col-auto col-md align-self-center text-md-center order-1 order-md-0">
+                <a href="{% url 'index' %}"><img class="rounded-circle logo-img" src="{% static 'images/ajmotoshop.png' %}" alt="AJ moto shop"></a>
             </div>
-            <div class="col d-flex justify-content-end align-self-center gap-3">
+            <div class="col col-md d-flex justify-content-end align-self-center gap-3 order-2 order-md-0">
                 {% if not user.is_authenticated %}
-                    <img src="{% static '/images/helmet2nobg.png' %}" alt="..." style="height:50px;margin-bottom: 12px;margin-right: -4px;">
+                    <img class="d-none d-md-block" src="{% static '/images/helmet2nobg.png' %}" alt="..." style="height:50px;margin-bottom: 12px;margin-right: -4px;">
                     <a href="{% url 'login' %}" class="btn btn-outline-success align-self-center text-dark fw-bold no-underline">Prisijungti</a>
                     <a href="{% url 'signup' %}" class="btn btn-outline-warning align-self-center border-success text-dark fw-bold no-underline">Registruotis</a>
                 {% else %}

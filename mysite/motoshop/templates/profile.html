@@ -3,9 +3,9 @@
 {% block title %}Profilis{% endblock %}
 
 {% block content %}
-<div class="container mt-3 w-25 justify-content-center">
+<div class="container mt-3 mb-3 form-page">
     {% if user.photo %}
-    <img src="{{ user.photo.url }}" class="rounded-circle" alt="" style="width:200px">
+    <img src="{{ user.photo.url }}" class="rounded-circle d-block mx-auto mb-3" alt="{{ user.username }}" style="width:150px; height:150px; object-fit:cover;">
     {% endif %}
     <h2 class="text-center mb-1" >Mano duomenys</h2>
     <form method="post" enctype="multipart/form-data">
