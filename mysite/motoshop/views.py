@@ -1,7 +1,7 @@
 import math
 from django.http import JsonResponse
 from django.template.loader import render_to_string
-from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
+from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404
 from django.views.decorators.http import require_POST
@@ -10,7 +10,7 @@ from django.shortcuts import render, reverse, redirect
 from django.urls import reverse_lazy
 from django.views import generic
 from django.views.generic.edit import FormMixin
-from .models import CustomUser, Product, Order, OrderLine, ProductCategory, CartLine
+from .models import CustomUser, Product, Order, OrderLine, ProductCategory
 from .filters import ProductFilter
 from django_filters.views import FilterView
 from .forms import CustomUserCreationForm, ProductReviewForm, CheckoutForm
@@ -247,29 +247,6 @@ class ProductCategoryListView(ProductListView):
         context = super().get_context_data(**kwargs)
         context['category_title'] = ProductCategory.objects.get(pk=self.kwargs['product_category']).title
         return context
-
-
-class OrderLineUpdateView(LoginRequiredMixin, UserPassesTestMixin, generic.UpdateView):
-    model = OrderLine
-    template_name = 'orderline_form.html'
-    fields = ['quantity']
-
-    def get_success_url(self):
-        return reverse("order", kwargs={"pk": self.object.order.pk})
-
-    def test_func(self):
-        return Order.objects.get(pk=self.get_object().order.pk).client == self.request.user
-
-class OrderLineDeleteView(LoginRequiredMixin, UserPassesTestMixin, generic.DeleteView):
-    model = OrderLine
-    template_name = 'orderline_delete.html'
-    context_object_name = 'orderline'
-
-    def get_success_url(self):
-        return reverse("order", kwargs={"pk": self.object.order.pk})
-
-    def test_func(self):
-        return Order.objects.get(pk=self.get_object().order.pk).client == self.request.user
 
 @login_required
 @require_POST
