@@ -130,6 +130,10 @@ AUTH_PASSWORD_VALIDATORS = [
 # LANGUAGE_CODE = 'en-us'
 LANGUAGE_CODE = 'lt'
 
+LANGUAGES = [
+    ('lt', 'Lietuvių'),
+]
+
 TIME_ZONE = 'UTC'
 
 USE_I18N = True
